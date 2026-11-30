@@ -159,17 +159,34 @@
   <li><strong>Transmit Power</strong> <code>22</code></li>
 </ul>
 
+<p>
+  Once the repeater is up, open the MeshCore app on your phone (you will need a companion paired to the
+  phone for this), find the repeater in your contacts, and tap <strong>Manage</strong>. Wait a few seconds to
+  proceed, then log in with the password you set when you flashed and configured the repeater. Enter the
+  commands below <strong>one line at a time</strong>.
+</p>
+
 <h4>Apply Base Settings</h4>
 <ul class="bullets">
   <li><code>set radio 910.525,62.5,7,8</code></li>
   <li><code>set tx 22</code></li>
+  <li><code>set path.hash.mode 1</code></li>
+  <li><code>set advert.interval 60</code></li>
+  <li><code>set flood.advert.interval 3</code></li>
 </ul>
 
 <h4>Verify Base Settings</h4>
 <ul class="bullets">
   <li><code>get radio</code></li>
   <li><code>get tx</code></li>
+  <li><code>get path.hash.mode</code></li>
+  <li><code>get advert.interval</code></li>
+  <li><code>get flood.advert.interval</code></li>
 </ul>
+<p>
+  These values keep your repeater compatible with every other CNYmesh repeater and let
+  <a href="https://syr.meshmapper.net" target="_blank" rel="noopener">meshmapper</a> function properly.
+</p>
 
 <h3>2-Byte Hash Mode</h3>
 <p>
@@ -177,9 +194,11 @@
   mesh reliability as the regional network grows.
 </p>
 
-<h4>Apply 2-Byte Hash Mode and Sync Clock</h4>
+<p>
+  This is the <code>set path.hash.mode 1</code> line in the base settings above. After applying it, reboot the
+  repeater and sync its clock:
+</p>
 <ul class="bullets">
-  <li><code>set path.hash.mode 1</code></li>
   <li><code>reboot</code></li>
   <li><code>clock sync</code></li>
 </ul>
@@ -207,15 +226,16 @@
   traffic should use the CNY regional structure so local traffic does not unnecessarily propagate into
   neighboring local meshes.
 </p>
+<p>
+  A single <code>region def</code> command sets up both branches at once, under the <code>*</code> root: the
+  political hierarchy (<code>us</code> &rarr; <code>us-ny</code> &rarr; <code>us-ny-cny</code>) and the
+  geographic tiers (<code>na</code> &rarr; <code>east</code> &rarr; <code>northeast</code>) used for
+  interconnecting with neighboring meshes.
+</p>
 
 <h4>Apply Repeater Regions</h4>
 <ul class="bullets">
-  <li><code>region put us</code></li>
-  <li><code>region put us-ny us</code></li>
-  <li><code>region put us-ny-cny us-ny</code></li>
-  <li><code>region allowf us</code></li>
-  <li><code>region allowf us-ny</code></li>
-  <li><code>region allowf us-ny-cny</code></li>
+  <li><code>region def us us-ny us-ny-cny|* na east northeast</code></li>
   <li><code>region save</code></li>
 </ul>
 
@@ -223,9 +243,128 @@
 <ul class="bullets">
   <li><code>region</code></li>
 </ul>
+<p>The output should look like this:</p>
+<pre class="cmd-output">&gt; region
+*^ F
+ us F
+  us-ny F
+   us-ny-cny F
+ na F
+  east F
+   northeast F</pre>
+
+<h3>Repeater Maintenance</h3>
+<ul class="resource-list">
+  <li>
+    <a href="https://myembeddedstuff.com/deploying-a-meshcore-repeater-ota-updates" target="_blank" rel="noopener">
+      <strong>Update firmware remotely using Bluetooth (OTA)</strong>
+    </a>
+    <span class="resource-desc">Install the OTAFIX bootloader before deployment so you can upgrade a roof-mounted repeater over Bluetooth</span>
+  </li>
+  <li>
+    <a href="https://rflab.io/guides/meshcore-backup-and-security.html" target="_blank" rel="noopener">
+      <strong>Backup and Restore</strong>
+    </a>
+    <span class="resource-desc">Save your repeater identity and settings so a failed device can be replaced without losing its identity</span>
+  </li>
+</ul>
+
+<h3>Common Issues and Fixes</h3>
+<ul class="bullets">
+  <li>
+    <strong>Clock is off:</strong> run a clock sync from the MeshCore app, or <code>clock sync</code> from
+    the console.
+  </li>
+  <li>
+    <strong>Position reports 0.0, 0.0:</strong> this usually means GPS advert is set to share. Check with
+    <code>gps advert</code>, then fix it with <code>gps advert prefs</code>.
+  </li>
+</ul>
+
+<h2 id="meshcore-observers">MeshCore Observers &amp; MQTT</h2>
 <p>
-  The region output should show the nested structure from <code>us</code> to <code>us-ny</code> to <code>us-ny-cny</code>.
+  Observers are companions or repeaters running additional software or firmware that captures mesh traffic and
+  forwards it to an MQTT broker. That packet data feeds the CNY MeshCore maps, so you can watch transmissions in
+  real time and monitor network health. Observers are completely optional, but worth considering if you run a
+  repeater — the more operators who run one, the clearer the picture of which packets go where and which paths
+  are actually being used.
 </p>
+
+<h3>CNYMeshCore MQTT Broker</h3>
+<ul class="config-list">
+  <li><strong>Broker</strong> <code>wss://mqtt.cnymeshcore.org:443</code></li>
+  <li><strong>Login</strong> <code>none required at this time</code></li>
+</ul>
+
+<h3>Observer Hardware</h3>
+<ul class="bullets">
+  <li>A board with Wi-Fi (some Heltec boards have this) can run the <a href="https://observer.gessaman.com" target="_blank" rel="noopener">Gessaman Observer firmware</a> directly.</li>
+  <li>An ordinary Bluetooth companion with a battery also works.</li>
+  <li>Or use a USB companion — a device without a battery flashed with USB companion firmware, such as the <a href="https://www.seeedstudio.com/XIAO-ESP32S3-for-Meshtastic-LoRa-with-3D-Printed-Enclosure-p-6314.html" target="_blank" rel="noopener">Seeed Studio XIAO ESP32S3 &amp; Wio-SX1262 kit with 3D case</a>.</li>
+</ul>
+
+<h3>Observer Software</h3>
+<ul class="resource-list">
+  <li>
+    <a href="https://github.com/jkingsman/Remote-Terminal-for-MeshCore" target="_blank" rel="noopener">
+      <strong>Remote Terminal for MeshCore</strong>
+    </a>
+    <span class="resource-desc">Remote terminal, observer, and bot in one application</span>
+  </li>
+  <li>
+    <a href="https://github.com/meshcore-dev/meshcore-ha" target="_blank" rel="noopener">
+      <strong>Home Assistant integration</strong>
+    </a>
+    <span class="resource-desc">Monitor and control MeshCore nodes from Home Assistant</span>
+  </li>
+  <li>
+    <a href="https://github.com/openhop-dev/openhop_core" target="_blank" rel="noopener">
+      <strong>openHop</strong>
+    </a>
+    <span class="resource-desc">Observer stack designed for Raspberry Pi</span>
+  </li>
+  <li>
+    <a href="https://github.com/Cisien/meshcoretomqtt" target="_blank" rel="noopener">
+      <strong>MCtoMQTT</strong>
+    </a>
+    <span class="resource-desc">Python script that forwards MeshCore data to MQTT</span>
+  </li>
+</ul>
+
+<h3>CNY MeshCore Maps</h3>
+<ul class="resource-list">
+  <li>
+    <a href="https://map.cnymeshcore.org" target="_blank" rel="noopener">
+      <strong>map.cnymeshcore.org</strong>
+    </a>
+    <span class="resource-desc">CNY MeshCore node and activity map built from observer MQTT data</span>
+  </li>
+  <li>
+    <a href="https://meshmap.cnymeshcore.org" target="_blank" rel="noopener">
+      <strong>meshmap.cnymeshcore.org</strong>
+    </a>
+    <span class="resource-desc">Alternate CNY MeshCore map view</span>
+  </li>
+  <li>
+    <a href="https://syr.meshmapper.net" target="_blank" rel="noopener">
+      <strong>syr.meshmapper.net</strong>
+    </a>
+    <span class="resource-desc">Meshmapper instance for the Syracuse area — depends on the repeater settings above</span>
+  </li>
+</ul>
+
+<div class="note-card">
+  <h3>More on the CNYMeshCore Wiki</h3>
+  <p>
+    Our MeshCore community wiki covers device recommendations, third-party firmware, observer builds, and
+    operator notes in more detail, and is updated more often than this page.
+    <a href="https://wiki.cnymeshcore.org" target="_blank" rel="noopener">wiki.cnymeshcore.org</a> &mdash;
+    <a href="https://wiki.cnymeshcore.org/Companion" target="_blank" rel="noopener">Companion</a>,
+    <a href="https://wiki.cnymeshcore.org/Repeater" target="_blank" rel="noopener">Repeater</a>,
+    <a href="https://wiki.cnymeshcore.org/Observer" target="_blank" rel="noopener">Observer</a>,
+    <a href="https://wiki.cnymeshcore.org/Room" target="_blank" rel="noopener">Room</a>.
+  </p>
+</div>
     </div>
   </section>
 </main>
@@ -234,7 +373,7 @@
   <div class="container footer-grid">
     <div><strong>CNYmesh</strong><br/>Central New York Mesh Networking Community</div>
     <nav aria-label="Footer">
-      <a href="/about.html">About</a><a href="/how-to-join.html">How to Join</a><a href="/mesh-protocols.html">Mesh Protocols</a><a href="/technical-resources.html">Technical</a><a href="/links-resources.html">Links &amp; Resources</a><a href="/announcements.html">Announcements</a><a href="/faq.html">FAQ</a><a href="/map.html">Coverage Map</a>
+      <a href="/about.html">About</a><a href="/how-to-join.html">How to Join</a><a href="/mesh-protocols.html">Mesh Protocols</a><a href="/technical-resources.html">Technical</a><a href="/links-resources.html">Links &amp; Resources</a><a href="/announcements.html">Announcements</a><a href="/faq.html">FAQ</a><a href="/map.html">Coverage Map</a><a href="https://wiki.cnymeshcore.org" target="_blank" rel="noopener">MeshCore Wiki</a>
     </nav>
     <div class="fineprint">© <span id="year"></span> CNYmesh</div>
   </div>

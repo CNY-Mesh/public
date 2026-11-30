@@ -53,8 +53,55 @@
     </div>
   </section>
 
-  <!-- Other Networks -->
+  <!-- CNYmesh Sites -->
   <section class="section">
+    <div class="container">
+      <h2>CNYmesh Sites</h2>
+      <p>
+        Our group runs two sites. This one is the general CNYmesh home for both Meshtastic and MeshCore; the
+        CNYMeshCore wiki is the fast-moving reference maintained by MeshCore operators.
+      </p>
+
+      <div class="resources-grid">
+        <div class="resource-card">
+          <h3>Main Site</h3>
+          <h4><a href="https://cnymesh.org">cnymesh.org</a></h4>
+          <p>Getting-started guides, coverage map, technical reference, announcements, and how to join.</p>
+        </div>
+
+        <div class="resource-card">
+          <h3>MeshCore Wiki</h3>
+          <h4><a href="https://wiki.cnymeshcore.org" target="_blank" rel="noopener">wiki.cnymeshcore.org</a></h4>
+          <p>
+            Operator-maintained MeshCore reference:
+            <a href="https://wiki.cnymeshcore.org/Companion" target="_blank" rel="noopener">Companion</a>,
+            <a href="https://wiki.cnymeshcore.org/Repeater" target="_blank" rel="noopener">Repeater</a>,
+            <a href="https://wiki.cnymeshcore.org/Observer" target="_blank" rel="noopener">Observer</a>, and
+            <a href="https://wiki.cnymeshcore.org/Room" target="_blank" rel="noopener">Room</a> pages.
+          </p>
+        </div>
+
+        <div class="resource-card">
+          <h3>Live Data</h3>
+          <h4><a href="https://data.cnymesh.org" target="_blank" rel="noopener">data.cnymesh.org</a></h4>
+          <p>Real-time MQTT data and mesh network activity for the CNYmesh Meshtastic network.</p>
+        </div>
+
+        <div class="resource-card">
+          <h3>MeshCore Maps</h3>
+          <h4><a href="https://map.cnymeshcore.org" target="_blank" rel="noopener">map.cnymeshcore.org</a></h4>
+          <p>
+            CNY MeshCore node and activity map built from observer data. See also
+            <a href="https://meshmap.cnymeshcore.org" target="_blank" rel="noopener">meshmap.cnymeshcore.org</a> and
+            <a href="https://syr.meshmapper.net" target="_blank" rel="noopener">syr.meshmapper.net</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other Networks -->
+  <section class="section alt">
     <div class="container">
       <h2>Other Mesh Networks in New York</h2>
       <p>
@@ -111,7 +158,7 @@
   </section>
 
   <!-- Meshtastic Resources -->
-  <section class="section alt">
+  <section class="section">
     <div class="container">
       <h2>Essential Meshtastic Resources</h2>
       <p>
@@ -193,7 +240,7 @@
   </section>
 
   <!-- MeshCore Resources -->
-  <section class="section">
+  <section class="section alt">
     <div class="container">
       <h2>Essential MeshCore Resources</h2>
       <p>
@@ -272,6 +319,142 @@
                 <strong>MeshCore Discord</strong>
               </a>
               <span class="resource-desc">Official community chat for support, updates, and discussion</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MeshCore Firmware & Tooling -->
+  <section class="section">
+    <div class="container">
+      <h2>MeshCore Firmware, Hardware &amp; Tooling</h2>
+      <p>
+        Beyond the official firmware, MeshCore has an active third-party ecosystem. These are the builds and
+        tools CNYmesh operators use most. Full notes live on the
+        <a href="https://wiki.cnymeshcore.org" target="_blank" rel="noopener">CNYMeshCore wiki</a>.
+      </p>
+
+      <div class="two-col">
+        <div>
+          <h3>Flashing &amp; Configuration</h3>
+          <ul class="resource-list">
+            <li>
+              <a href="https://meshcore.io/flasher" target="_blank" rel="noopener">
+                <strong>meshcore.io Flasher</strong>
+              </a>
+              <span class="resource-desc">Official firmware flasher — also where the OTAFIX bootloader option lives</span>
+            </li>
+            <li>
+              <a href="https://meshamerica.com/device-configurator/" target="_blank" rel="noopener">
+                <strong>Mesh America Device Configurator</strong>
+              </a>
+              <span class="resource-desc">Flash and configure devices with third-party MeshCore firmware</span>
+            </li>
+            <li>
+              <a href="https://mesh.arli21.me" target="_blank" rel="noopener">
+                <strong>MeshCore Device Comparison</strong>
+              </a>
+              <span class="resource-desc">Large searchable comparison of MeshCore-capable hardware</span>
+            </li>
+          </ul>
+
+          <h3>Third-party Firmware</h3>
+          <ul class="resource-list">
+            <li>
+              <a href="https://github.com/mikecarper/meshcore/releases" target="_blank" rel="noopener">
+                <strong>Keymind Cascade</strong>
+              </a>
+              <span class="resource-desc">Improvements such as multiple message deliveries &mdash; <a href="https://github.com/mikecarper/meshcore/tree/keymindCascade/docs" target="_blank" rel="noopener">documentation</a></span>
+            </li>
+            <li>
+              <a href="https://github.com/IoTThinks/EasySkyMesh/releases" target="_blank" rel="noopener">
+                <strong>EasySkyMesh</strong>
+              </a>
+              <span class="resource-desc">Power-saving features for battery and solar nodes &mdash; <a href="https://github.com/IoTThinks/EasySkyMesh/wiki/PowerSaving" target="_blank" rel="noopener">documentation</a></span>
+            </li>
+            <li>
+              <a href="https://observer.gessaman.com" target="_blank" rel="noopener">
+                <strong>Gessaman Observer</strong>
+              </a>
+              <span class="resource-desc">Built-in observer for Wi-Fi capable boards &mdash; <a href="https://observer.gessaman.com/docs" target="_blank" rel="noopener">documentation</a></span>
+            </li>
+            <li>
+              <a href="https://wadamesh.com/" target="_blank" rel="noopener">
+                <strong>Wadamesh</strong>
+              </a>
+              <span class="resource-desc">Standalone companion firmware for T-Deck Plus and ThinkNode M9</span>
+            </li>
+            <li>
+              <a href="https://github.com/burakcan/MeshCore-mishmesh" target="_blank" rel="noopener">
+                <strong>MishMesh</strong>
+              </a>
+              <span class="resource-desc">Lets the Wio Tracker L1 Pro run standalone, with some limitations</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Observer &amp; MQTT Software</h3>
+          <ul class="resource-list">
+            <li>
+              <a href="https://github.com/jkingsman/Remote-Terminal-for-MeshCore" target="_blank" rel="noopener">
+                <strong>Remote Terminal for MeshCore</strong>
+              </a>
+              <span class="resource-desc">Remote terminal, observer, and bot in one application</span>
+            </li>
+            <li>
+              <a href="https://github.com/meshcore-dev/meshcore-ha" target="_blank" rel="noopener">
+                <strong>Home Assistant Integration</strong>
+              </a>
+              <span class="resource-desc">Monitor and control MeshCore nodes from Home Assistant</span>
+            </li>
+            <li>
+              <a href="https://github.com/openhop-dev/openhop_core" target="_blank" rel="noopener">
+                <strong>openHop</strong>
+              </a>
+              <span class="resource-desc">Observer stack designed for Raspberry Pi</span>
+            </li>
+            <li>
+              <a href="https://github.com/Cisien/meshcoretomqtt" target="_blank" rel="noopener">
+                <strong>MCtoMQTT</strong>
+              </a>
+              <span class="resource-desc">Python script that forwards MeshCore data to MQTT</span>
+            </li>
+          </ul>
+
+          <h3>Repeater Deployment &amp; Builds</h3>
+          <ul class="resource-list">
+            <li>
+              <a href="https://myembeddedstuff.com/deploying-a-meshcore-repeater-ota-updates" target="_blank" rel="noopener">
+                <strong>Remote Firmware Updates over Bluetooth (OTA)</strong>
+              </a>
+              <span class="resource-desc">Deploy a repeater you can still upgrade once it is on a roof or tower</span>
+            </li>
+            <li>
+              <a href="https://rflab.io/guides/meshcore-backup-and-security.html" target="_blank" rel="noopener">
+                <strong>MeshCore Backup and Restore</strong>
+              </a>
+              <span class="resource-desc">Preserve node identity and settings against hardware failure</span>
+            </li>
+            <li>
+              <a href="https://wiki.cnymeshcore.org/Repeater/Standalone%20Observer%20Build%20with%20UPS%20Style%20battery%20backup%20%28Heltec%20V43%29" target="_blank" rel="noopener">
+                <strong>Standalone Observer Build (Heltec V43)</strong>
+              </a>
+              <span class="resource-desc">UPS-style battery backup build by a CNYmesh operator</span>
+            </li>
+            <li>
+              <a href="https://cascadiamesh.org/repeater-builds" target="_blank" rel="noopener">
+                <strong>Cascadia Mesh Repeater Builds</strong>
+              </a>
+              <span class="resource-desc">Build examples and enclosure ideas from another community network</span>
+            </li>
+            <li>
+              <a href="https://yycmesh.com/blog/cold-weather-charging" target="_blank" rel="noopener">
+                <strong>Cold Weather Charging of Lithium-Ion Batteries</strong>
+              </a>
+              <span class="resource-desc">Real-world lessons that matter for CNY winters on solar nodes</span>
             </li>
           </ul>
         </div>
@@ -359,7 +542,7 @@
   </section>
 
   <!-- Contact -->
-  <section class="section alt">
+  <section class="section">
     <div class="container">
       <h2>Have a Resource to Share?</h2>
       <p>
@@ -389,6 +572,7 @@
       <a href="/announcements.html">Announcements</a>
       <a href="/faq.html">FAQ</a>
       <a href="/map.html">Coverage Map</a>
+      <a href="https://wiki.cnymeshcore.org" target="_blank" rel="noopener">MeshCore Wiki</a>
     </nav>
     <div class="fineprint">© <span id="year"></span> CNYmesh</div>
   </div>

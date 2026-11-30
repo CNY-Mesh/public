@@ -81,11 +81,17 @@
         <p>
           MeshCore is a newer open-source LoRa mesh firmware with a focus on <strong>scalable, hierarchical routing</strong>. Rather than flooding packets across the network, MeshCore builds and maintains path information so that traffic can be routed more efficiently over larger areas. It supports a nested regional structure that's well-suited for multi-city coordination.
         </p>
+        <p>
+          The architecture is deliberately simple: <strong>companions</strong> are the devices people carry, and
+          <strong>repeaters</strong> are stationary nodes placed for elevation and radio visibility. Companions use
+          dedicated repeaters to extend coverage, rather than every client node also participating in routing.
+        </p>
         <h3>Strengths</h3>
         <ul class="checklist">
           <li>Path-aware routing reduces unnecessary retransmissions</li>
           <li>Designed to scale across regional and multi-regional networks</li>
-          <li>Explicit repeater and room-server roles for structured deployments</li>
+          <li>Explicit companion, repeater, room-server, and observer roles for structured deployments</li>
+          <li>Private messages use AES-128 encryption with a Message Authentication Code (MAC)</li>
           <li>Active development with growing momentum in the community mesh space</li>
         </ul>
         <h3>Things to consider</h3>
@@ -94,7 +100,14 @@
           <li>Initial configuration requires more hands-on setup</li>
           <li>Still maturing — expect more frequent changes than Meshtastic</li>
         </ul>
-        <p><a class="btn" href="/getting-started/meshcore.html">MeshCore getting started →</a></p>
+        <p>
+          <a class="btn" href="/getting-started/meshcore.html">MeshCore getting started →</a>
+        </p>
+        <p>
+          Our MeshCore operators also maintain the
+          <a href="https://wiki.cnymeshcore.org" target="_blank" rel="noopener">CNYMeshCore wiki</a>, with current
+          device recommendations, firmware notes, and repeater build write-ups.
+        </p>
       </div>
     </div>
   </section>
@@ -220,6 +233,7 @@
       <a href="/announcements.html">Announcements</a>
       <a href="/faq.html">FAQ</a>
       <a href="/map.html">Coverage Map</a>
+      <a href="https://wiki.cnymeshcore.org" target="_blank" rel="noopener">MeshCore Wiki</a>
     </nav>
     <div class="fineprint">© <span id="year"></span> CNYmesh</div>
   </div>
