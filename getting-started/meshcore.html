@@ -46,42 +46,90 @@
     <div class="container two-col">
       <div>
         <h2>What is MeshCore?</h2>
-        <p>MeshCore is an open-source LoRa mesh networking firmware with a different architectural approach than Meshtastic. It uses a store-and-forward routing model with explicit path tracking, which makes it well-suited for building regional hierarchical networks. CNYmesh is actively deploying MeshCore infrastructure alongside its Meshtastic network.</p>
-        <p>Not sure which protocol is right for you? See the <a href="/mesh-protocols.html">Mesh Protocols comparison page</a>.</p>
+        <p>MeshCore is a decentralized communications network that uses LoRa radio in the 915 MHz band to send text messages between devices. There is no central tower and no internet connection required for the mesh to operate.</p>
+        <p>MeshCore is designed specifically around fast, efficient, long-distance messaging and a dedicated repeater network. That makes it different from — and for many users better suited than — Meshtastic for building community-wide messaging infrastructure. MeshCore keeps the architecture relatively simple, with companions using dedicated repeaters to extend coverage, while Meshtastic is designed more broadly around peer-to-peer mesh networking where individual client nodes can also participate in routing.</p>
+        <p>MeshCore also takes security seriously. Private messages use AES-128 encryption along with a Message Authentication Code (MAC) to help protect messages and verify that they have not been altered in transit. The result is a decentralized radio network that can provide long-range, resilient communication without relying on cell towers, Wi-Fi, or the internet.</p>
+        <p>CNYmesh is actively deploying MeshCore infrastructure alongside its Meshtastic network. Not sure which protocol is right for you? See the <a href="/mesh-protocols.html">Mesh Protocols comparison page</a>.</p>
 
-        <h2>Step 1 — Get compatible hardware</h2>
-        <p>MeshCore runs on several popular LoRa platforms. Look for boards using the <strong>SX1262 or SX1276 radio chipset</strong> in the 915 MHz band for US use. Common choices include:</p>
+        <h2>Step 1 — Decide which kind of node to run</h2>
+        <p>MeshCore uses two main node types. Most people start with a companion and add a repeater later if coverage needs it.</p>
         <ul class="bullets">
-          <li><strong>Heltec LoRa 32 V3</strong> — compact, integrated display, widely available</li>
-          <li><strong>LILYGO T-Beam</strong> — GPS-equipped, good for mobile or infrastructure use</li>
-          <li><strong>RAK WisBlock 4631</strong> — modular platform, popular for fixed site installs</li>
-          <li><strong>Seeed WIO Tracker / T1000-E</strong> — compact tracker with GPS</li>
+          <li><strong>Companion</strong> — the device you carry or keep at your desk. It sends and receives messages and uses nearby repeaters to reach other users many miles away.</li>
+          <li><strong>Repeater</strong> — a stationary node on a rooftop, tower, or hilltop. It receives mesh traffic and retransmits it, extending coverage from repeater to repeater across much greater distances.</li>
         </ul>
-        <p>Check the <a href="https://meshcore.co.uk" target="_blank" rel="noopener">MeshCore project site</a> for the current list of supported hardware and recommended configurations.</p>
+        <p><strong>Where to begin:</strong> check the <a href="https://map.meshcore.io/" target="_blank" rel="noopener">MeshCore map</a> first. If there are repeaters in your immediate area, start with a companion. Even with no nearby repeaters a companion is a good way to test — try it from a hilltop or an upper floor to see whether you can reach an existing repeater. If you cannot reach anything but still want to try MeshCore, a 1-watt repeater gives you the best chance. Keep in mind that LoRa needs reasonably clear line of sight: terrain and hills between you and a repeater will block the link unless you can get above them.</p>
 
-        <h2>Step 2 — Flash MeshCore firmware</h2>
-        <p>Unlike Meshtastic, MeshCore firmware images are specific to the node role you intend to run. Common roles include:</p>
-        <ul class="bullets">
-          <li><strong>Repeater</strong> — fixed infrastructure node that relays traffic across the mesh</li>
-          <li><strong>Room Server</strong> — acts as a message store for group chat rooms</li>
-          <li><strong>Client</strong> — personal node used with the companion app</li>
-        </ul>
-        <p>Flash the appropriate firmware for your board using the MeshCore web flasher or by following the instructions in the <a href="https://meshcore.co.uk" target="_blank" rel="noopener">MeshCore documentation</a>.</p>
-
-        <h2>Step 3 — Install the MeshCore companion app</h2>
-        <p>The MeshCore companion app connects to your node over Bluetooth (or serial) and gives you access to messaging, node management, and configuration.</p>
-        <ul class="bullets">
-          <li><strong>Android:</strong> available on Google Play (search "MeshCore")</li>
-          <li><strong>iOS:</strong> available on the App Store</li>
-          <li><strong>Desktop:</strong> a browser-based companion interface is also available for serial-connected nodes</li>
-        </ul>
-        <p>Open the app, pair to your node, and set your callsign or display name.</p>
-
-        <h2>Step 4 — Configure CNYmesh radio settings</h2>
-        <p>All CNYmesh MeshCore nodes use a shared radio configuration so that they can hear and communicate with each other. Apply these settings to your node using the companion app or serial console.</p>
+        <h2>Step 2 — Get compatible hardware</h2>
+        <p>MeshCore runs on LoRa boards using the <strong>SX1262 or SX1276 radio chipset</strong> in the 915 MHz band for US use. These are the devices CNYmesh operators currently recommend.</p>
 
         <div class="card">
-          <h3>Base Radio Configuration</h3>
+          <h3>Companion devices</h3>
+          <h4>For use with a phone or other Bluetooth-capable device</h4>
+          <ul class="bullets">
+            <li><a href="https://www.seeedstudio.com/Wio-Tracker-L1-Pro-for-Meshcore-p-6717.html" target="_blank" rel="noopener">Seeed Studio Wio Tracker L1 Pro</a> — with <a href="https://github.com/burakcan/MeshCore-mishmesh" target="_blank" rel="noopener">MishMesh firmware</a> this can be used standalone, though with limitations</li>
+            <li><a href="https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html" target="_blank" rel="noopener">Seeed Studio SenseCAP Card Tracker T1000-E</a></li>
+            <li><a href="https://www.seeedstudio.com/sensecap-meshtracker-x1-meshtastic-gps-tracker-p-6935.html" target="_blank" rel="noopener">Seeed Studio SenseCAP MeshTracker X1</a></li>
+          </ul>
+          <h4>Standalone — no other device required</h4>
+          <ul class="bullets">
+            <li><a href="https://lilygo.cc/en-us/products/t-deck-plus-1" target="_blank" rel="noopener">LILYGO T-Deck Plus</a> — with <a href="https://wadamesh.com/" target="_blank" rel="noopener">Wadamesh firmware</a></li>
+            <li><a href="https://www.elecrow.com/thinknode-m9-meshcore-communication-terminal-with-full-keyboard-2-4inch-lcd-esp32-s3-lr1110-gps-2300mah.html" target="_blank" rel="noopener">Elecrow ThinkNode M9</a> — with <a href="https://wadamesh.com/" target="_blank" rel="noopener">Wadamesh firmware</a></li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem;">
+          <h3>Repeater devices</h3>
+          <h4>Recommended prebuilt</h4>
+          <ul class="bullets">
+            <li>Anything from <a href="https://www.etsy.com/shop/PeakMesh" target="_blank" rel="noopener">PeakMesh</a> — pick the 1-watt model if you want the best performance or need the extra range</li>
+            <li><a href="https://store.rakwireless.com/products/wismesh-repeater-mini-v2" target="_blank" rel="noopener">WisMesh Repeater Mini v2</a> — 30 dBm / 1 watt; GPS is not required</li>
+            <li><a href="https://www.seeedstudio.com/SenseCAP-Solar-Node-P1-Pro-for-Meshcore-p-6741.html" target="_blank" rel="noopener">Seeed Studio SenseCAP Solar Node P1 Pro</a></li>
+          </ul>
+          <h4>Custom builds</h4>
+          <ul class="bullets">
+            <li><a href="https://wiki.cnymeshcore.org/Repeater/Standalone%20Observer%20Build%20with%20UPS%20Style%20battery%20backup%20%28Heltec%20V43%29" target="_blank" rel="noopener">Standalone observer build with UPS-style battery backup (Heltec V43)</a> — by Johnd651, on the CNYMeshCore wiki</li>
+            <li><a href="https://cascadiamesh.org/repeater-builds" target="_blank" rel="noopener">Repeater builds featured on Cascadia Mesh</a></li>
+          </ul>
+        </div>
+        <p>For a much larger device comparison, see <a href="https://mesh.arli21.me" target="_blank" rel="noopener">mesh.arli21.me</a>.</p>
+
+        <h2>Step 3 — Flash MeshCore firmware</h2>
+        <p>Many devices ship with Meshtastic rather than MeshCore, so expect to flash yours. MeshCore firmware images are specific to the node role you intend to run:</p>
+        <ul class="bullets">
+          <li><strong>Companion</strong> — personal node used with the companion app (also called a client)</li>
+          <li><strong>Repeater</strong> — fixed infrastructure node that relays traffic across the mesh</li>
+          <li><strong>Room Server</strong> — a standalone bulletin-board node; see <a href="#room-nodes">Room nodes</a> below</li>
+          <li><strong>Observer</strong> — a companion or repeater that also forwards packet data to MQTT for network monitoring; see <a href="/technical-resources.html#meshcore-observers">Observers</a></li>
+        </ul>
+        <p>Flash from one of these:</p>
+        <ul class="bullets">
+          <li><a href="https://meshcore.io/flasher" target="_blank" rel="noopener">meshcore.io flasher</a> — the official firmware</li>
+          <li><a href="https://meshamerica.com/device-configurator/" target="_blank" rel="noopener">Mesh America device configurator</a> — third-party firmware</li>
+        </ul>
+        <div class="note-card">
+          <h3>Repeaters: install the OTAFIX bootloader</h3>
+          <p>If you are building a repeater, consider installing the OTAFIX bootloader while the device is still on your bench — details are shown on the flasher sites. It lets you upgrade firmware remotely over Bluetooth later, which matters a lot once the node is on a roof or tower. See <a href="https://myembeddedstuff.com/deploying-a-meshcore-repeater-ota-updates" target="_blank" rel="noopener">Update firmware remotely using Bluetooth (OTA)</a>.</p>
+        </div>
+
+        <h2>Step 4 — Install the MeshCore companion app</h2>
+        <p>The MeshCore companion app connects to your node over Bluetooth (or serial) and gives you access to messaging, node management, and configuration. Start with the official app:</p>
+        <ul class="bullets">
+          <li><strong>Android:</strong> <a href="https://play.google.com/store/apps/details?id=com.liamcottle.meshcore.android" target="_blank" rel="noopener">Google Play</a></li>
+          <li><strong>iOS:</strong> <a href="https://apps.apple.com/us/app/meshcore/id6742354151" target="_blank" rel="noopener">App Store</a></li>
+          <li><strong>Windows &amp; macOS:</strong> <a href="https://files.liamcottle.net/MeshCore/v1.49.0/" target="_blank" rel="noopener">desktop builds</a></li>
+        </ul>
+        <p>Open the app, pair to your node, and set your callsign or display name. CNYmesh repeaters are named <code>Location | CNYMeshCore</code> — for example <code>Syracuse | CNYMeshCore</code> — but you are welcome to name your own node whatever you like.</p>
+
+        <h2>Step 5 — Configure CNYmesh radio settings</h2>
+        <p>All CNYmesh MeshCore nodes use a shared radio configuration so that they can hear and communicate with each other.</p>
+
+        <div class="card">
+          <h3>Companions</h3>
+          <p>In the MeshCore app, use the <strong>USA preset</strong> but change <strong>coding to 8</strong> for better error correction. That is the only change needed — everything else in the preset is fine.</p>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem;">
+          <h3>Repeaters — base radio configuration</h3>
           <ul class="config-list">
             <li><strong>Frequency</strong> <code>910.525 MHz</code></li>
             <li><strong>Bandwidth</strong> <code>62.5 kHz</code></li>
@@ -89,27 +137,32 @@
             <li><strong>Coding Rate</strong> <code>8</code></li>
             <li><strong>TX Power</strong> <code>22</code></li>
           </ul>
-          <h4>Apply via serial console</h4>
+          <p>Once the repeater is up, open the MeshCore app on your phone (you will need a companion paired to the phone for this), find your repeater in your contacts, and tap <strong>Manage</strong>. Wait a few seconds to proceed, then log in with the password you set when you flashed and configured the repeater.</p>
+          <h4>Apply via console — one line at a time</h4>
           <ul class="bullets">
-            <li><code>set freq 910525</code></li>
-            <li><code>set radio bw 62500 sf 7 cr 8</code></li>
+            <li><code>set radio 910.525,62.5,7,8</code></li>
             <li><code>set tx 22</code></li>
+            <li><code>set path.hash.mode 1</code></li>
+            <li><code>set advert.interval 60</code></li>
+            <li><code>set flood.advert.interval 3</code></li>
           </ul>
           <h4>Verify settings</h4>
           <ul class="bullets">
             <li><code>get radio</code></li>
-            <li><code>get freq</code></li>
             <li><code>get tx</code></li>
+            <li><code>get path.hash.mode</code></li>
+            <li><code>get advert.interval</code></li>
+            <li><code>get flood.advert.interval</code></li>
           </ul>
+          <p>These values keep your repeater compatible with every other CNYmesh repeater and let <a href="https://syr.meshmapper.net" target="_blank" rel="noopener">meshmapper</a> work properly.</p>
         </div>
 
-        <h2>Step 5 — Enable 2-byte hash mode</h2>
-        <p>MeshCore supports a 2-byte path hash mode that reduces ID collisions as the network grows. All CNYmesh repeaters and infrastructure nodes should have this enabled.</p>
+        <h2>Step 6 — Enable 2-byte hash mode</h2>
+        <p>MeshCore supports a 2-byte path hash mode that reduces ID collisions as the network grows. All CNYmesh repeaters and infrastructure nodes should have this enabled — it is the <code>set path.hash.mode 1</code> line above.</p>
 
         <div class="card">
-          <h3>Apply 2-Byte Hash Mode</h3>
+          <h3>Reboot and sync the clock</h3>
           <ul class="bullets">
-            <li><code>set path.hash.mode 1</code></li>
             <li><code>reboot</code></li>
             <li><code>clock sync</code></li>
           </ul>
@@ -117,10 +170,10 @@
           <ul class="bullets">
             <li><code>get path.hash.mode</code></li>
           </ul>
-          <p>After rebooting, check the device status tab to confirm uptime and clock sync.</p>
+          <p>After rebooting, check the device status tab to confirm uptime and clock sync. You can also run a clock sync from the MeshCore app at any time.</p>
         </div>
 
-        <h2>Step 6 — Configure regional channels</h2>
+        <h2>Step 7 — Configure regions</h2>
         <p>CNYmesh uses a nested regional structure to keep local traffic organized and prevent unnecessary propagation into neighboring mesh areas.</p>
 
         <div class="card">
@@ -129,25 +182,50 @@
             <li><strong><code>us</code></strong> — national level</li>
             <li><strong><code>us-ny</code></strong> — New York State level</li>
             <li><strong><code>us-ny-cny</code></strong> — Central New York local level</li>
+            <li><strong><code>na</code> → <code>east</code> → <code>northeast</code></strong> — geographic tiers used for interconnecting with neighboring meshes</li>
           </ul>
+          <p>A single <code>region def</code> command sets up both branches at once, under the <code>*</code> root.</p>
           <h4>Apply regional configuration</h4>
           <ul class="bullets">
-            <li><code>region put us</code></li>
-            <li><code>region put us-ny us</code></li>
-            <li><code>region put us-ny-cny us-ny</code></li>
-            <li><code>region allowf us</code></li>
-            <li><code>region allowf us-ny</code></li>
-            <li><code>region allowf us-ny-cny</code></li>
+            <li><code>region def us us-ny us-ny-cny|* na east northeast</code></li>
             <li><code>region save</code></li>
           </ul>
           <h4>Verify</h4>
           <ul class="bullets">
             <li><code>region</code></li>
           </ul>
-          <p>The output should show the full nested hierarchy from <code>us</code> → <code>us-ny</code> → <code>us-ny-cny</code>.</p>
+          <p>The output should look like this:</p>
+          <pre class="cmd-output">&gt; region
+*^ F
+ us F
+  us-ny F
+   us-ny-cny F
+ na F
+  east F
+   northeast F</pre>
         </div>
 
-        <h2>Step 7 — Go on the air</h2>
+        <h2>Step 8 — Add channels</h2>
+        <p>MeshCore uses hashtag channels for group traffic. These are the ones commonly used around Central New York — add them in the app:</p>
+        <ul class="config-list">
+          <li><strong>#emergency</strong> <code>#emergency</code></li>
+          <li><strong>#help</strong> <code>#help</code></li>
+          <li><strong>#cnymesh</strong> <code>#cnymesh</code></li>
+          <li><strong>#weather</strong> <code>#weather</code></li>
+          <li><strong>#test</strong> <code>#test</code></li>
+        </ul>
+
+        <h2 id="room-nodes">Room nodes</h2>
+        <p>A Room is a standalone node that works like a bulletin board. Anyone with access can send it private messages, and messages sent to the Room are visible to everyone with access. Rooms can be unpredictable — for example, you cannot see messages that were sent before you joined.</p>
+        <p>A Room can also act as a repeater with <code>set repeat on</code>, but it lacks some useful repeater features such as seeing neighboring repeaters. CNYmesh operators recommend running a dedicated repeater instead, and only running a Room node if you have a specific need for one.</p>
+
+        <h2 id="troubleshooting">Common issues and fixes</h2>
+        <ul class="bullets">
+          <li><strong>Clock is off:</strong> run a clock sync from the MeshCore app, or <code>clock sync</code> from the console.</li>
+          <li><strong>Position shows 0.0, 0.0:</strong> this usually means GPS advert is set to share. Check it with <code>gps advert</code>, then fix it with <code>gps advert prefs</code>.</li>
+        </ul>
+
+        <h2>Go on the air</h2>
         <p>With radio settings and regional configuration in place, your node is ready to join the CNYmesh MeshCore network. A few things to keep in mind:</p>
         <ul class="checklist">
           <li>Fixed infrastructure nodes should be elevated and powered 24/7 for best coverage</li>
@@ -159,6 +237,18 @@
 
       <aside>
         <div class="card">
+          <h3>CNYMeshCore Wiki</h3>
+          <p>Our MeshCore community wiki is the fast-moving companion to this guide — current device recommendations, firmware notes, observer setup, and build write-ups from local operators.</p>
+          <p><a class="btn" href="https://wiki.cnymeshcore.org" target="_blank" rel="noopener">Open the wiki</a></p>
+          <ul class="bullets">
+            <li><a href="https://wiki.cnymeshcore.org/Companion" target="_blank" rel="noopener">Companion</a></li>
+            <li><a href="https://wiki.cnymeshcore.org/Repeater" target="_blank" rel="noopener">Repeater</a></li>
+            <li><a href="https://wiki.cnymeshcore.org/Observer" target="_blank" rel="noopener">Observer</a></li>
+            <li><a href="https://wiki.cnymeshcore.org/Room" target="_blank" rel="noopener">Room</a></li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem;">
           <h3>Join the community</h3>
           <p>Connect with other CNYmesh operators for setup help, network updates, and local coordination.</p>
           <ul class="bullets">
@@ -179,6 +269,16 @@
           <p>Running a fixed MeshCore repeater? See the full technical reference for repeater configuration and advanced regional settings.</p>
           <p><a class="link-arrow" href="/technical-resources.html#meshcore-repeater-settings">Repeater settings reference</a></p>
         </div>
+
+        <div class="card" style="margin-top:1.5rem;">
+          <h3>CNY MeshCore maps</h3>
+          <ul class="bullets">
+            <li><a href="https://map.cnymeshcore.org" target="_blank" rel="noopener">map.cnymeshcore.org</a></li>
+            <li><a href="https://meshmap.cnymeshcore.org" target="_blank" rel="noopener">meshmap.cnymeshcore.org</a></li>
+            <li><a href="https://syr.meshmapper.net" target="_blank" rel="noopener">syr.meshmapper.net</a></li>
+            <li><a href="https://map.meshcore.io/" target="_blank" rel="noopener">map.meshcore.io</a> (global)</li>
+          </ul>
+        </div>
       </aside>
     </div>
   </section>
@@ -196,6 +296,7 @@
       <a href="/announcements.html">Announcements</a>
       <a href="/faq.html">FAQ</a>
       <a href="/map.html">Coverage Map</a>
+      <a href="https://wiki.cnymeshcore.org" target="_blank" rel="noopener">MeshCore Wiki</a>
     </nav>
     <div class="fineprint">© <span id="year"></span> CNYmesh</div>
   </div>
